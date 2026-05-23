@@ -21,6 +21,10 @@ Z2M вообще не имеет поддержки кластеров стан�
 
 Для **ZG‐204ZL** _Measure Interval_ дублирован в кластере _IlluminanceLevelSensing_ (0x0401), атрибуте 0x5000 - значение в секундах от 3 до 240.
 
-Для **ZG‐204ZV** _Measure Interval_ дублирован в кластере CustomUserInterfaceCluster (0x0204), атрибуте measurement_interval (0x0107) - значение в секундах от 3 до 240.
+Для **ZG‐204ZV** _Measure Interval_ дублирован в кластере _CustomUserInterfaceCluster_ (0x0204), атрибуте measurement_interval (0x0107) - значение в секундах от 3 до 240. Для ZHA конвертор находится в [zigbeetlc.py](https://github.com/pvvx/ZigbeeTLc/blob/master/zhaquirks/custom/zigbeetlc.py).
 
 Для работы с короткими интервалами по PIR датчику и уменьшения потребления [TS0202_TZ3000](https://pvvx.github.io/TS0202_TZ3000/) требует удаления двух резисторов. Иначе минимальная длительность во включенном состоянии будет ограничена 35..40 секундами и ток питания потребления постоянно увеличен на 6 мкА. Обсуждение нового варианта исполнения TS0202 _TZ3000 находится тут: [TS0202 _TZ3000_uw3dadam](https://github.com/pvvx/ZigbeeTLc/issues/287)
+
+Для дополнительной настройки датчика освещенности используются нестандартные атрибуты кластера _IlluminanceLevelSensing_ (0x0401):
+* 0x5001 - уровень нуля 
+* 0x5002 - коэффициент (множитель) значения 
